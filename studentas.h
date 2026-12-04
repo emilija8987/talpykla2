@@ -20,7 +20,7 @@ protected:
 public:
     Zmogus() : vardas_(""), pavarde_("") {}
     Zmogus(const std::string& v, const std::string& p) : vardas_(v), pavarde_(p) {}
-    virtual ~Zmogus() = default;
+    virtual ~Zmogus() {}
 
     Zmogus(const Zmogus&) = delete;
     Zmogus& operator=(const Zmogus&) = delete;
