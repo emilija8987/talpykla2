@@ -34,7 +34,9 @@ studentas& studentas::operator=(const studentas& other) {
     return *this;
 }
 
-studentas::~studentas() {}
+studentas::~studentas() {
+    nd_.clear();
+}
 
 void studentas::setEgz(int e) {
     egz_ = e;
