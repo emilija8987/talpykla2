@@ -13,7 +13,9 @@ studentas::studentas(std::istream& is) {
     readStudent(is);
 }
 
-studentas::~studentas() {}
+studentas::~studentas() {
+    nd_.clear();
+}
 
 double studentas::galBalas(double (*f)(std::vector<int>)) const {
     if (nd_.empty()) return 0.6 * egz_;

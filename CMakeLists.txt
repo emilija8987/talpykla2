@@ -1,6 +1,10 @@
-cmake_minimum_required(VERSION 3.25)
-project(Work_with_Files)
+cmake_minimum_required(VERSION 3.12)
+project(StudentuRusiavimas CXX)
 
-include_directories(Include)
-file(GLOB SOURCES "*.cpp")
-add_executable(Work_with_Files ${SOURCES})
+set(CMAKE_CXX_STANDARD 20)
+
+add_executable(studentai
+	main.cpp
+	studentas.cpp
+	pagalbine.cpp
+)

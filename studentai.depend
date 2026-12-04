@@ -136,7 +136,7 @@
 	<string>
 	<vector>
 
-1794522123 source:c:\users\vartotojas\desktop\vu\ii kursas ( i semestras )\objektinis programavimas\v1.1\studentas.cpp
+1796394782 source:c:\users\vartotojas\desktop\vu\ii kursas ( i semestras )\objektinis programavimas\v1.1\studentas.cpp
 	<iostream>
 	<iomanip>
 	<sstream>
@@ -145,7 +145,7 @@
 	"studentas.h"
 	"pagalbine.h"
 
-1794522065 c:\users\vartotojas\desktop\vu\ii kursas ( i semestras )\objektinis programavimas\v1.1\studentas.h
+1796394969 c:\users\vartotojas\desktop\vu\ii kursas ( i semestras )\objektinis programavimas\v1.1\studentas.h
 	<string>
 	<vector>
 	<fstream>
