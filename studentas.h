@@ -44,6 +44,7 @@ private:
 public:
     studentas() : Zmogus(), egz_(0), galutinis_vid_(0), galutinis_med_(0) {}
     explicit studentas(std::istream& is);
+    studentas(const std::string& v, const std::string& p, const std::vector<int>& nd, int egz);
 
     studentas(const studentas& other);
     studentas& operator=(const studentas& other);
@@ -70,6 +71,9 @@ public:
 
     friend std::istream& operator>>(std::istream& is, studentas& s);
     friend std::ostream& operator<<(std::ostream& os, const studentas& s);
+
+    bool operator==(const studentas& other) const;
+    bool operator!=(const studentas& other) const;
 };
 
 void printas(const studentas &laik, std::ofstream &R);

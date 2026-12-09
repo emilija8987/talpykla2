@@ -14,6 +14,12 @@ studentas::studentas(std::istream& is)
     readStudent(is);
 }
 
+studentas::studentas(const std::string& v, const std::string& p, const std::vector<int>& nd, int egz)
+    : Zmogus(v, p), nd_(nd), egz_(egz) {
+    galutinis_vid_ = galBalas(vidurkis);
+    galutinis_med_ = galBalas(mediana);
+}
+
 studentas::studentas(const studentas& other)
     : Zmogus(other.vardas_, other.pavarde_),
       nd_(other.nd_),
@@ -125,6 +131,18 @@ std::ostream& operator<<(std::ostream& os, const studentas& s) {
     os.precision(senas_tikslumas);
     return os;
 }
+
+bool studentas::operator==(const studentas& other) const {
+    return vardas_ == other.vardas_ &&
+        pavarde_ == other.pavarde_ &&
+        nd_ == other.nd_ &&
+        egz_ == other.egz_;
+}
+
+bool studentas::operator!=(const studentas& other) const {
+    return !(*this == other);
+}
+
 
 void generuotiStudentuFaila(const string &failoPavadinimas, int kiekis, int nd_kiek)
 {
