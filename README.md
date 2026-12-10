@@ -18,7 +18,7 @@ Objektinio programavimo projekto v2.0 versija, kurioje realizuota abstrakti klas
 
 ### Reikalavimai
 * C++17 standartą palaikantis kompiliatorius (pvz., `g++` / MinGW)
-* `CMake` (3.10 ar naujesnė versija) arba `make` (Unix / MinGW aplinkoje)
+* `CMake` (MinGW aplinkoje)
 * `Doxygen` (jei norima iš naujo sugeneruoti dokumentaciją)
 
 ### 1. Pagrindinės programos kompiliavimas ir paleidimas (CMake)
@@ -36,8 +36,6 @@ Paleidimas (Windows):
 build\studentai.exe
 ```
 
-*(Linux / macOS sistemoje: `./build/studentai`.)*
-
 ### 2. Unit testų kompiliavimas ir paleidimas (CMake)
 
 Iš `testai/` katalogo:
@@ -53,29 +51,9 @@ Testų paleidimas (Windows):
 build\testai.exe
 ```
 
-*(Linux / macOS sistemoje: `./build/testai`.)*
+### 4. Doxygen dokumentacija
 
-### 3. Kompiliavimas su `Makefile` (Unix / MinGW)
-
-Iš `kodas/` katalogo:
-
-```bash
-make
-```
-
-Išvalyti sugeneruotus failus:
-
-```bash
-make clean
-```
-
-### 4. Doxygen dokumentacijos generavimas
-
-Sugeneruotas HTML katalogas įkeltas į repoziciją (`html/index.html`). Jei norite sugeneruoti iš naujo:
-
-```bash
-doxygen Doxyfile
-```
+Sugeneruotas HTML katalogas įkeltas į repoziciją (`html/index.html`). 
 
 ![Doxygen HTML dokumentacija](nuotraukos/html.png)
 
@@ -90,19 +68,6 @@ Paleidus pagrindinę programą (`studentai.exe`), ekrane pasirodo pagrindinis re
 3. **Klasės `Zmogus` ir `studentas` demonstracija:** parodo abstrakčios klasės savybes (`std::is_abstract`), polimorfinį išvedimą per `Zmogus*`, įvesties/išvesties operatorius (`>>`, `<<`), kopijavimo konstruktorių, priskyrimo operatorių (`=`) ir objektų gyvavimo ciklą.
 
 ![Programos paleidimas ir meniu](nuotraukos/paleidimas.png)
-
----
-
-## Versijų (Release) istorija
-
-* **v0.1 – v0.4:** pradinė programos struktūra, galutinio balo skaičiavimas pagal vidurkį ir medianą, duomenų skaitymas iš failų, atsitiktinių studentų failų generavimas, skirstymas į „vargšiukus“ ir „kietiakius“ bei pirminiai spartos matavimai.
-* **v1.0:** `std::vector` ir `std::list` konteinerių bei trijų studentų dalijimo strategijų palyginimas, paruoštas `Makefile` ir `CMakeLists.txt`.
-* **v1.1 – v1.2:** `struct studentas` pakeistas į `class studentas`, įvertintos kompiliatoriaus optimizavimo vėliavėlės, realizuoti *Rule of Three* metodai (destruktorius, kopijavimo konstruktorius, priskyrimo operatorius) ir srauto operatoriai (`>>`, `<<`).
-* **v1.5 – v2.0 (dabartinė versija):**
-  * Realizuota abstrakti bazinė klasė `Zmogus` ir išvestinė klasė `studentas`.
-  * Paruošta Doxygen dokumentacija ir įkeltas HTML katalogas (`html/`).
-  * Parašyti unit testai su Catch2 (`testai/testai.cpp`), tikrinantys konstruktorius, operatorius, vidurkio/medianos skaičiavimą, nuskaitymą iš srauto, rūšiavimą ir dalijimą.
-  * Sutvarkyta repozicija, pašalinti IDE ir laikini kompiliavimo failai, pridėtos kompiliavimo ir naudojimo instrukcijos.
 
 ---
 
