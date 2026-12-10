@@ -55,7 +55,7 @@ build\testai.exe
 
 Sugeneruotas HTML katalogas įkeltas į repoziciją (`html/index.html`). 
 
-![Doxygen HTML dokumentacija](nuotraukos/html.png)
+![Doxygen HTML dokumentacija](html.png)
 
 ---
 
@@ -67,7 +67,7 @@ Paleidus pagrindinę programą (`studentai.exe`), ekrane pasirodo pagrindinis re
 2. **Įprastas programos vykdymas:** leidžia pasirinkti paruoštą failą, nurodyti savo failo pavadinimą arba įvesti studentų duomenis ranka (tiesiogiai arba su atsitiktiniais balais), pasirinkti rūšiavimo kriterijų (vardas, pavardė, galutinis vidurkis arba mediana) ir išvesti rezultatus į ekraną bei failus.
 3. **Klasės `Zmogus` ir `studentas` demonstracija:** parodo abstrakčios klasės savybes (`std::is_abstract`), polimorfinį išvedimą per `Zmogus*`, įvesties/išvesties operatorius (`>>`, `<<`), kopijavimo konstruktorių, priskyrimo operatorių (`=`) ir objektų gyvavimo ciklą.
 
-![Programos paleidimas ir meniu](nuotraukos/paleidimas.png)
+![Programos paleidimas ir meniu](paleidimas.png)
 
 ---
 
@@ -75,4 +75,4 @@ Paleidus pagrindinę programą (`studentai.exe`), ekrane pasirodo pagrindinis re
 
 Paleidus testų vykdomąjį failą (`testai.exe`), atlikta **31 patikra** (`assertions`) **10 testų atvejų** (`test cases`) – visi testai sėkmingai praėjo. Testai tikrina numatytąjį, parametrizuotą ir kopijavimo konstruktorius, priskyrimo operatorių (`=`), galutinio balo skaičiavimą, nuskaitymą iš srauto (`operator>>`), pagalbines funkcijas (`vidurkis`, `mediana`), seterius, rūšiavimą ir dalijimą į grupes.
 
-![Unit testų vykdymo rezultatas](nuotraukos/testai.png)
+![Unit testų vykdymo rezultatas](testai.png)
