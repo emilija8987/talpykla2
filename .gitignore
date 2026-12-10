@@ -3,6 +3,8 @@
 *.exe
 *.out
 *.o
+*.hpp
+*.txt
 *.obj
 build/
 cmake-build-*/
