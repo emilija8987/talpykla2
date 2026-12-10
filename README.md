@@ -1,44 +1,113 @@
-# Studentų apdorojimo programa (v1.5)
+# Studentų galutinių balų skaičiavimo ir rūšiavimo programa
 
-Programoje realizuota abstrakti bazinė klasė `Zmogus` ir iš jos išvestinė klasė `studentas` su **Rule of Three** (`studentas(const studentas&)`, `operator=`, `~studentas()`), perdengtais įvesties ir išvesties operatoriais (`operator>>`, `operator<<`), darbu su `std::vector` bei `std::list` konteineriais, skaidymo strategijomis, failais, rankiniu bei automatiniu pažymių generavimu.
+Objektinio programavimo projekto v2.0 versija, kurioje realizuota abstrakti klasė `Zmogus`, išvestinė klasė `studentas`, Doxygen HTML dokumentacija ir unit testai su Catch2.
 
-## Klasės `Zmogus` ir išvestinės klasės `studentas` architektūra
+---
 
-* **`Zmogus` (abstrakti bazinė klasė):** turi grynai virtualius metodus (`= 0`, įskaitant `spausdintiInfo(std::ostream& os) const`) ir `static_assert(std::is_abstract<Zmogus>::value, ...)`, todėl tiesiogiai sukurti `Zmogus` tipo objektų negalima; kopijavimo konstruktorius ir `operator=` pažymėti `= delete`.
-* **`studentas` (išvestinė klasė iš `Zmogus`):** paveldi `public Zmogus`, perrašo virtualius metodus (`override`), palaiko *Rule of Three* (kopijavimo konstruktorius, priskyrimo operatorius su apsauga nuo `this == &other`, destruktorius) ir automatiškai perskaičiuoja galutinius balus (`galutinis_vid_` ir `galutinis_med_`) keičiant pažymius ar egzaminą.
-* **Išsaugota `v1.2` veikimo logika:** išliko visi trys darbo režimai, spartos analizė su `std::vector` ir `std::list`, 1–3 skaidymo strategijos, rankinis/atsitiktinis/failinis įvedimas bei išvedimas į ekraną ir failus.
+## Projekto struktūra
 
-## Perdengti įvesties ir išvesties operatoriai
+* `kodas/` – pagrindinės programos išeities failai (`main.cpp`, `studentas.h`, `studentas.cpp`, `pagalbine.h`, `pagalbine.cpp`), `Makefile` ir `CMakeLists.txt`
+* `testai/` – unit testai (`testai.cpp`), Catch2 biblioteka (`CATCH/`) ir testų `CMakeLists.txt`
+* `html/` – Doxygen sugeneruota HTML dokumentacija
+* `nuotraukos/` – ekrano nuotraukos (`paleidimas.png`, `testai.png`, `html.png`), iliustruojančios programos, testų ir dokumentacijos veikimą
+* `README.md` – projekto aprašymas, versijų istorija, įdiegimo ir naudojimo instrukcija
 
-### Įvesties operatorius (`operator>>`)
-* Skaito duomenis iš srauto (`std::istream` – pvz., eilutės per `std::istringstream` iš failo arba konsolės): vardą, pavardę, namų darbų pažymius (`1..10`) ir paskutinį skaičių kaip egzaminą, tikrindamas srauto būseną bei pažymių ribas.
-* Automatiškai perskaičiuoja galutinius balus (`galutinis_vid_` ir `galutinis_med_`).
-* **Rankinis būdas:** vartotojas įveda eilutę konsolėje (`Vardas Pavarde pazymiai... Egzaminas`), kuri nuskaitoma per `operator>>` į `std::istringstream`.
-* **Automatinis / atsitiktinis būdas:** atsitiktinai sugeneruojami pažymiai ir egzaminas (`atspazymiai(1, 10)`), o priskyrus juos per `pridetiNd` / `setEgz` atnaujinami galutiniai balai; pats `operator>>` atsitiktinių skaičių negeneruoja.
-* **Iš failo:** failo eilutės nuskaitomos į `std::stringstream` ir perduodamos `operator>>`.
+---
 
-### Išvesties operatorius (`operator<<`)
-* Suformatuoja studento duomenis (vardas, pavardė, galutinis pagal vidurkį, galutinis pagal medianą – 2 skaičiai po kablelio) ir išsaugo/atstato srauto vėliavėles bei tikslumą.
-* **Į ekraną:** naudojamas spausdinant studentus į konsolę (`std::cout`), taip pat per `spausdintiInfo` (polimorfiškai per `Zmogus*`).
-* **Į failą:** naudojamas įrašant suformuotus rezultatus į failus (`vargsiukai.txt`, `kietiakiai.txt` per `printas`).
+## Įdiegimo ir kompiliavimo instrukcija
 
-### Funkcionalumo ir spartos santrauka
+### Reikalavimai
+* C++17 standartą palaikantis kompiliatorius (pvz., `g++` / MinGW)
+* `CMake` (3.10 ar naujesnė versija) arba `make` (Unix / MinGW aplinkoje)
+* `Doxygen` (jei norima iš naujo sugeneruoti dokumentaciją)
 
-| Režimas / Funkcija | Konteineriai / Klasės | Aprašymas |
-| :--- | :--- | :--- |
-| Spartos analizė | `std::vector`, `std::list` | Failų tikrinimas/generavimas, skaitymas, rūšiavimas, 1–3 dalijimo strategijos ir įrašymas į failus |
-| Įprastas vykdymas | `std::vector`, `std::list` | Duomenų įvedimas iš failo, ranka arba su automatiniu pažymių generavimu; išvedimas į ekraną ir failus |
-| Klasės demonstracija | `Zmogus`, `studentas` | `std::is_abstract<Zmogus>`, `Zmogus*` polimorfizmas, `>>` ir `<<`, kopijavimo konstruktorius, `operator=`, `s3 = s3`, lokalaus bloko sunaikinimas |
+### 1. Pagrindinės programos kompiliavimas ir paleidimas (CMake)
 
-## Ekrano nuotraukos
+Iš `kodas/` katalogo:
 
-### 1. Klasės `Zmogus` ir `studentas` demonstracija (`>>`, `<<`, Rule of Three)
-![Klasės demonstracija](dem.png)
+```bash
+cmake -S . -B build
+cmake --build build
+```
 
-### 2. Rankinis įvedimas ir automatinis pažymių generavimas
-![Įvedimas ir išvedimas ekrane](operator.png)
-![Įvedimas ir išvedimas ekrane](generatorius.png)
+Paleidimas (Windows):
 
-### 3. Išvestis į failą (`vargsiukai.txt` / `kietiakiai.txt`)
-![Išvestis į failą](failasV.png)
-![Išvestis į failą](failasK.png)
+```cmd
+build\studentai.exe
+```
+
+*(Linux / macOS sistemoje: `./build/studentai`.)*
+
+### 2. Unit testų kompiliavimas ir paleidimas (CMake)
+
+Iš `testai/` katalogo:
+
+```bash
+cmake -S . -B build
+cmake --build build
+```
+
+Testų paleidimas (Windows):
+
+```cmd
+build\testai.exe
+```
+
+*(Linux / macOS sistemoje: `./build/testai`.)*
+
+### 3. Kompiliavimas su `Makefile` (Unix / MinGW)
+
+Iš `kodas/` katalogo:
+
+```bash
+make
+```
+
+Išvalyti sugeneruotus failus:
+
+```bash
+make clean
+```
+
+### 4. Doxygen dokumentacijos generavimas
+
+Sugeneruotas HTML katalogas įkeltas į repoziciją (`html/index.html`). Jei norite sugeneruoti iš naujo:
+
+```bash
+doxygen Doxyfile
+```
+
+![Doxygen HTML dokumentacija](nuotraukos/html.png)
+
+---
+
+## Naudojimosi instrukcija
+
+Paleidus pagrindinę programą (`studentai.exe`), ekrane pasirodo pagrindinis režimų pasirinkimo meniu:
+
+1. **Automatinė spartos analizė:** sugeneruoja (jei dar nėra) studentų duomenų failus (1 000, 10 000, 100 000, 1 000 000 įrašų), kelis kartus matuoja nuskaitymo, rūšiavimo, dalijimo į „vargšiukus“ ir „kietiakius“ bei išvedimo į failus (`vargsiukai.txt`, `kietiakiai.txt`) laikus skirtingiems konteineriams (`std::vector`, `std::list`) ir dalijimo strategijoms.
+2. **Įprastas programos vykdymas:** leidžia pasirinkti paruoštą failą, nurodyti savo failo pavadinimą arba įvesti studentų duomenis ranka (tiesiogiai arba su atsitiktiniais balais), pasirinkti rūšiavimo kriterijų (vardas, pavardė, galutinis vidurkis arba mediana) ir išvesti rezultatus į ekraną bei failus.
+3. **Klasės `Zmogus` ir `studentas` demonstracija:** parodo abstrakčios klasės savybes (`std::is_abstract`), polimorfinį išvedimą per `Zmogus*`, įvesties/išvesties operatorius (`>>`, `<<`), kopijavimo konstruktorių, priskyrimo operatorių (`=`) ir objektų gyvavimo ciklą.
+
+![Programos paleidimas ir meniu](nuotraukos/paleidimas.png)
+
+---
+
+## Versijų (Release) istorija
+
+* **v0.1 – v0.4:** pradinė programos struktūra, galutinio balo skaičiavimas pagal vidurkį ir medianą, duomenų skaitymas iš failų, atsitiktinių studentų failų generavimas, skirstymas į „vargšiukus“ ir „kietiakius“ bei pirminiai spartos matavimai.
+* **v1.0:** `std::vector` ir `std::list` konteinerių bei trijų studentų dalijimo strategijų palyginimas, paruoštas `Makefile` ir `CMakeLists.txt`.
+* **v1.1 – v1.2:** `struct studentas` pakeistas į `class studentas`, įvertintos kompiliatoriaus optimizavimo vėliavėlės, realizuoti *Rule of Three* metodai (destruktorius, kopijavimo konstruktorius, priskyrimo operatorius) ir srauto operatoriai (`>>`, `<<`).
+* **v1.5 – v2.0 (dabartinė versija):**
+  * Realizuota abstrakti bazinė klasė `Zmogus` ir išvestinė klasė `studentas`.
+  * Paruošta Doxygen dokumentacija ir įkeltas HTML katalogas (`html/`).
+  * Parašyti unit testai su Catch2 (`testai/testai.cpp`), tikrinantys konstruktorius, operatorius, vidurkio/medianos skaičiavimą, nuskaitymą iš srauto, rūšiavimą ir dalijimą.
+  * Sutvarkyta repozicija, pašalinti IDE ir laikini kompiliavimo failai, pridėtos kompiliavimo ir naudojimo instrukcijos.
+
+---
+
+## Unit testai (Catch2)
+
+Paleidus testų vykdomąjį failą (`testai.exe`), atlikta **31 patikra** (`assertions`) **10 testų atvejų** (`test cases`) – visi testai sėkmingai praėjo. Testai tikrina numatytąjį, parametrizuotą ir kopijavimo konstruktorius, priskyrimo operatorių (`=`), galutinio balo skaičiavimą, nuskaitymą iš srauto (`operator>>`), pagalbines funkcijas (`vidurkis`, `mediana`), seterius, rūšiavimą ir dalijimą į grupes.
+
+![Unit testų vykdymo rezultatas](nuotraukos/testai.png)
